@@ -1,0 +1,4 @@
+SELECT DISTINCT TRIM(harvest_name) AS harvest_name
+FROM v_talhoes_mvp
+WHERE harvest_name IS NOT NULL AND TRIM(harvest_name) <> ''
+ORDER BY 1 DESC;

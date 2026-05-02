@@ -1,0 +1,41 @@
+-- 1) Fazendas
+CREATE TABLE IF NOT EXISTS farms (
+  id           BIGSERIAL PRIMARY KEY,
+  name         TEXT NOT NULL,
+  farmbox_id   TEXT UNIQUE,
+  active       BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+-- 2) Talhões
+CREATE TABLE IF NOT EXISTS plots (
+  id           BIGSERIAL PRIMARY KEY,
+  farm_id      BIGINT NOT NULL REFERENCES farms(id) ON DELETE RESTRICT,
+  name         TEXT NOT NULL,
+  area_ha      NUMERIC(12,2),
+  farmbox_id   TEXT UNIQUE,
+  active       BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (farm_id, name)
+);
+
+CREATE INDEX IF NOT EXISTS idx_plots_farm_id ON plots(farm_id);
+
+-- 3) Produtividade (lançamento manual)
+CREATE TABLE IF NOT EXISTS productivity (
+  id           BIGSERIAL PRIMARY KEY,
+  plot_id      BIGINT NOT NULL REFERENCES plots(id) ON DELETE RESTRICT,
+  safra        TEXT NOT NULL,
+  cultura      TEXT NOT NULL,
+  prod_sc_ha   NUMERIC(12,2) NOT NULL,
+  created_by   TEXT,
+  created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_by   TEXT,
+  updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (plot_id, safra, cultura)
+);
+
+CREATE INDEX IF NOT EXISTS idx_prod_plot_safra_cultura ON productivity(plot_id, safra, cultura);
+CREATE INDEX IF NOT EXISTS idx_prod_created_at ON productivity(created_at DESC);

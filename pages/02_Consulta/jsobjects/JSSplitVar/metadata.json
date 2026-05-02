@@ -1,0 +1,16 @@
+{
+  "gitSyncId": "696a77778108ad5d2e4e6b22_937839b1-7ee5-413e-858a-7f8661cee898",
+  "id": "02_Consulta_JSSplitVar",
+  "unpublishedCollection": {
+    "name": "JSSplitVar",
+    "pageId": "02_Consulta",
+    "pluginId": "js-plugin",
+    "pluginType": "JS",
+    "variables": [
+      {
+        "name": "key",
+        "value": "\"splitItens\""
+      }
+    ]
+  }
+}

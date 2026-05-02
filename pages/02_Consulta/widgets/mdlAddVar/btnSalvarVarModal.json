@@ -1,0 +1,53 @@
+{
+  "animateLoading": true,
+  "borderRadius": "{{appsmith.theme.borderRadius.appBorderRadius}}",
+  "bottomRow": 94,
+  "boxShadow": "none",
+  "buttonColor": "#14532d",
+  "buttonStyle": "PRIMARY_BUTTON",
+  "buttonVariant": "PRIMARY",
+  "disabledWhenInvalid": false,
+  "dynamicBindingPathList": [
+    {
+      "key": "borderRadius"
+    },
+    {
+      "key": "tooltip"
+    }
+  ],
+  "dynamicPropertyPathList": [],
+  "dynamicTriggerPathList": [
+    {
+      "key": "onClick"
+    }
+  ],
+  "isDefaultClickDisabled": true,
+  "isDisabled": false,
+  "isLoading": false,
+  "isVisible": true,
+  "key": "r497g4f17k",
+  "leftColumn": 47,
+  "minWidth": 120,
+  "mobileBottomRow": 22,
+  "mobileLeftColumn": 47,
+  "mobileRightColumn": 63,
+  "mobileTopRow": 18,
+  "needsErrorInfo": false,
+  "onClick": "{{JSSplitVar.salvarSplitBatch();}}",
+  "originalBottomRow": 94,
+  "originalTopRow": 90,
+  "parentId": "nyi0xjnq2q",
+  "placement": "CENTER",
+  "recaptchaType": "V3",
+  "renderMode": "CANVAS",
+  "resetFormOnClick": false,
+  "responsiveBehavior": "hug",
+  "rightColumn": 63,
+  "text": "Confirmar",
+  "tooltip": "{{ \n  JSSplitVar.restante(inpAreaAtualEdit.text) < 0 \n    ? \"A soma das áreas excede a área total do talhão.\" \n    : \"\" \n}}",
+  "topRow": 90,
+  "type": "BUTTON_WIDGET",
+  "version": 1,
+  "widgetId": "ebo3neodcs",
+  "widgetName": "btnSalvarVarModal"
+}

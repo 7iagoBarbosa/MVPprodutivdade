@@ -1,0 +1,7 @@
+INSERT INTO variedades (cultura, nome)
+VALUES (
+  {{ this.params.cultura }},
+  {{ this.params.nome }}
+)
+ON CONFLICT (cultura, nome) DO NOTHING
+RETURNING *;

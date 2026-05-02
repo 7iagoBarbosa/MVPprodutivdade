@@ -1,0 +1,15 @@
+INSERT INTO talhoes_manual (talhoes_id, variedade, produtividade, updated_by, updated_at)
+VALUES (
+  {{ this.params.id }}::BIGINT,
+  {{ this.params.variedade }},
+  {{ this.params.produtividade }}::NUMERIC,
+  {{ this.params.usuario }},
+  NOW()
+)
+ON CONFLICT (talhoes_id)
+DO UPDATE SET
+  variedade     = EXCLUDED.variedade,
+  produtividade = EXCLUDED.produtividade,
+  updated_by    = EXCLUDED.updated_by,
+  updated_at    = NOW()
+RETURNING *;

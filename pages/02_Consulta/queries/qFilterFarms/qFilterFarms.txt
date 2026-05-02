@@ -1,0 +1,4 @@
+SELECT DISTINCT farm_id, farm_name
+FROM v_talhoes_mvp
+WHERE farm_id IS NOT NULL
+ORDER BY farm_name;

@@ -1,0 +1,20 @@
+INSERT INTO talhoes_variedades (
+  talhoes_id, harvest_name, cultura, variedade, area_ha, produtividade, updated_by, updated_at
+)
+VALUES (
+  {{ this.params.id }}::BIGINT,
+  {{ this.params.harvest_name }},
+  {{ this.params.cultura }},
+  {{ this.params.variedade }},
+  NULLIF({{ this.params.area_ha }}, '')::NUMERIC,
+  NULLIF({{ this.params.produtividade }}, '')::NUMERIC,
+  {{ this.params.usuario }},
+  NOW()
+)
+ON CONFLICT (talhoes_id, harvest_name, cultura, variedade)
+DO UPDATE SET
+  area_ha       = EXCLUDED.area_ha,
+  produtividade = EXCLUDED.produtividade,
+  updated_by    = EXCLUDED.updated_by,
+  updated_at    = NOW()
+RETURNING *;

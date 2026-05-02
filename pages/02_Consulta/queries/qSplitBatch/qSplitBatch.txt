@@ -1,0 +1,10 @@
+SELECT *
+FROM fn_split_batch_variedades(
+  {{ this.params.tv_id }}::BIGINT,
+  {{ this.params.talhoes_id }}::BIGINT,
+  {{ this.params.harvest_name }}::TEXT,
+  {{ this.params.area_atual }}::NUMERIC,
+  {{ this.params.prod_atual }}::NUMERIC,
+  {{ this.params.usuario }}::TEXT,
+  {{ this.params.itens_json }}::JSONB
+);

@@ -1,0 +1,8 @@
+SELECT *
+FROM v_talhoes_mvp
+WHERE
+  farm_id = COALESCE(NULLIF('{{ selFarm.selectedOptionValue || "" }}','')::BIGINT, farm_id)
+  AND harvest_name = COALESCE(NULLIF('{{ selHarvest.selectedOptionValue || "" }}',''), harvest_name)
+  AND cultura = COALESCE(NULLIF('{{ selCultura.selectedOptionValue || "" }}',''), cultura)
+ORDER BY farm_name, plot_name
+LIMIT 2000

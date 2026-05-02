@@ -1,0 +1,12 @@
+CREATE OR REPLACE VIEW v_talhoes_mvp_ui AS
+SELECT
+  t.id,
+  t.farm_name   AS fazenda,
+  t.plot_name   AS talhao,
+  t.area        AS area_ha,
+  t.culture_name AS cultura,
+  m.variedade,
+  m.produtividade
+FROM talhoes t
+LEFT JOIN talhoes_manual m
+  ON m.talhoes_id = t.id;

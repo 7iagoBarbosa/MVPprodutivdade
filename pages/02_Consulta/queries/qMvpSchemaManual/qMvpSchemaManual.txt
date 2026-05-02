@@ -1,0 +1,30 @@
+-- 1) tabela manual (usuário edita)
+CREATE TABLE IF NOT EXISTS talhoes_manual (
+  talhoes_id     BIGINT PRIMARY KEY REFERENCES talhoes(id) ON DELETE CASCADE,
+  variedade      TEXT,
+  produtividade  NUMERIC(12,2),
+  updated_by     TEXT,
+  updated_at     TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_talhoes_manual_updated_at
+ON talhoes_manual(updated_at DESC);
+
+-- 2) view "tabela única" para o Appsmith
+CREATE OR REPLACE VIEW v_talhoes_mvp AS
+SELECT
+  t.id,
+  t.farm_id,
+  t.farm_name,
+  t.plot_id,
+  t.plot_name,
+  t.area,
+  t.harvest_name,
+  t.culture_name AS cultura,
+  m.variedade,
+  m.produtividade,
+  m.updated_by,
+  m.updated_at
+FROM talhoes t
+LEFT JOIN talhoes_manual m
+  ON m.talhoes_id = t.id;

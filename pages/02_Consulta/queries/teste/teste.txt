@@ -1,0 +1,4 @@
+SELECT id, farm_name, plot_name
+FROM v_talhoes_mvp
+ORDER BY id
+LIMIT 1;

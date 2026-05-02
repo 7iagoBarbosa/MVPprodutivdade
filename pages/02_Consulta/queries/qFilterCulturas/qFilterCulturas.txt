@@ -1,0 +1,4 @@
+SELECT DISTINCT TRIM(cultura) AS cultura
+FROM v_talhoes_mvp
+WHERE cultura IS NOT NULL AND TRIM(cultura) <> ''
+ORDER BY 1;

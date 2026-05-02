@@ -1,0 +1,4 @@
+SELECT cultura, nome
+FROM variedades
+WHERE active = TRUE
+ORDER BY cultura, nome
